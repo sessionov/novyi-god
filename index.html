@@ -168,7 +168,7 @@ const Q=[
  {q:"Что радует тебя больше?",o:[["Впечатления и эмоции",3],["Красивые вещи на память",1],["То, чем пользуешься каждый день",2],["Неожиданные сюрпризы",0]]},
  {q:"Загадай желание на 2027 год",text:1}
 ];
-let i=0,A=[];
+let i=0,A=[],timer=null;
 const show=id=>{for(const s of["intro","quiz","result","reveal"])$(s).hidden=s!==id;};
 
 function render(){
@@ -211,10 +211,12 @@ function pick(k){
   A[i]=[k,(A[i]&&A[i][0]===k)?A[i][1]:""];
   render();return;
  }
- A[i]=k;render();setTimeout(go,220);
+ A[i]=k;render();clearTimeout(timer);const cur=i;timer=setTimeout(()=>{if(i===cur)go();},220);
 }
 function go(){
+ clearTimeout(timer);
  const q=Q[i];
+ if(!q.text&&A[i]==null)return;
  if(q.gift){
   const v=$("extraIn").value.trim();
   if(A[i][0]===q.o.length-1&&!v){$("extraIn").focus();return;}
@@ -235,6 +237,8 @@ function dec(str){const m=String(str).match(/NG-([A-Za-z0-9_-]+)/);if(!m)throw 0
 
 let msg="";
 function finish(){
+ const miss=Q.findIndex((q,k)=>!q.text&&A[k]==null);
+ if(miss>=0){i=miss;render();return;}
  const sc=[0,0,0,0];
  Q.forEach((q,k)=>{if(q.text)return;const ix=q.gift?A[k][0]:A[k];const s=q.o[ix][1];if(s>=0)sc[s]++;});
  const t=sc.indexOf(Math.max(...sc));
