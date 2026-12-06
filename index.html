@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новогодний тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap">
+<style>
+/* VOICE: тёплый, игривый, немного волшебный — открытка, а не анкета
+   IDEA: новогодняя открытка, которую переворачиваешь вопрос за вопросом
+   PICTURE: ночной ельник с гирляндой, луной и падающим снегом
+   COLOUR and TYPE: хвоя #0f3b2e, снег #f6f3ea, мандарин #ff8a1f; Unbounded + Manrope
+   LAYOUT: сцена сверху, под ней одна карточка-открытка в одну колонку */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ea,#0a2219);--card:light-dark(#ffffff,#12352a);--ink:light-dark(#10251d,#f3efe4);--soft:light-dark(#5d6b64,#a9bdb3);--pine:#0f3b2e;--man:#ff8a1f;--line:light-dark(#e3ddcf,#24493c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Manrope,sans-serif;font-weight:800;line-height:1.08;text-wrap:balance;margin:0}
+button,input,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scene{position:relative;background:linear-gradient(#0a2a20,#0f3b2e 70%,#164d3b);height:clamp(200px,38vh,330px);overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.flake{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,360px,0)}}
+.bulb{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+</style>
+<div class="scene" id="scene">
+<svg viewBox="0 0 800 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <radialGradient id="moon" cx=".4" cy=".4"><stop offset="0" stop-color="#fffbe8"/><stop offset="1" stop-color="#f3dfa6"/></radialGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffd59a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd59a" stop-opacity="0"/></radialGradient>
+    <g id="tree"><path d="M0-120 L34-60 H18 L46-12 H24 L56 36 H-56 L-24-12 H-46 L-18-60 H-34Z" fill="#0b2c22"/><path d="M0-120 L34-60 H18 L46-12 H24 L56 36 H0Z" fill="#082219"/><rect x="-7" y="36" width="14" height="16" fill="#3a2a1e"/></g>
+  </defs>
+  <circle cx="640" cy="80" r="110" fill="url(#glow)"/>
+  <circle cx="640" cy="80" r="38" fill="url(#moon)"/>
+  <path d="M0 270 Q200 230 400 262 T800 250 V330 H0Z" fill="#e9f1ee"/>
+  <path d="M0 290 Q260 262 520 288 T800 280 V330 H0Z" fill="#ffffff"/>
+  <use href="#tree" transform="translate(90 240) scale(.8)"/>
+  <use href="#tree" transform="translate(170 250) scale(.6)"/>
+  <use href="#tree" transform="translate(690 252) scale(.7)"/>
+  <use href="#tree" transform="translate(760 246) scale(.55)"/>
+  <g transform="translate(400 250)">
+    <path d="M0-200 L60-100 H30 L80-25 H40 L100 60 H-100 L-40-25 H-80 L-30-100 H-60Z" fill="#14553f"/>
+    <path d="M0-200 L60-100 H30 L80-25 H40 L100 60 H0Z" fill="#0f4433"/>
+    <path d="M-48-100 Q0-80 48-104 M-70-25 Q0 0 72-28 M-92 52 Q0 76 94 50" stroke="#f3d27a" stroke-width="2" fill="none"/>
+    <g fill="#ff8a1f"><circle class="bulb" cx="-30" cy="-93" r="6"/><circle class="bulb" cx="24" cy="-94" r="6" style="animation-delay:.8s"/><circle class="bulb" cx="-44" cy="-17" r="7" style="animation-delay:1.2s"/><circle class="bulb" cx="40" cy="-15" r="7" style="animation-delay:.4s"/><circle class="bulb" cx="-60" cy="60" r="7" style="animation-delay:1.6s"/><circle class="bulb" cx="56" cy="62" r="7" style="animation-delay:.2s"/></g>
+    <g fill="#e8463a"><circle cx="2" cy="-60" r="6"/><circle cx="-8" cy="22" r="7"/><circle cx="12" cy="70" r="7"/></g>
+    <path d="M0-224 l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#ffd257"/>
+    <rect x="-14" y="60" width="28" height="22" fill="#3a2a1e"/>
+    <rect x="-86" y="66" width="34" height="26" rx="3" fill="#ff8a1f"/><rect x="-72" y="66" width="6" height="26" fill="#fff4dd"/>
+    <rect x="52" y="70" width="28" height="22" rx="3" fill="#e8463a"/><rect x="63" y="70" width="6" height="22" fill="#ffe8b0"/>
+  </g>
+</svg>
+</div>
+
+<style>
+.wrap{max-width:640px;margin:-56px auto 48px;padding:0 16px;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,40px);box-shadow:0 24px 60px -30px rgba(6,30,22,.55)}
+.lead{color:var(--soft);margin:14px 0 24px;font-size:17px}
+h1{font-size:clamp(28px,6vw,40px)}
+h2{font-size:clamp(22px,4.6vw,28px);margin-bottom:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--man);color:#2a1400;font-weight:700;cursor:pointer;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--man);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:22px;color:var(--soft);font-size:14px}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--man);transition:width .35s}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:var(--ink);text-align:start;cursor:pointer;font-weight:600}
+.opt:hover{border-color:var(--man)}
+.opt.on{border-color:var(--man);background:color-mix(in srgb,var(--man) 14%,transparent)}
+.sw{width:22px;height:22px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+input[type=text],textarea{width:100%;font-size:16px;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.extra{margin-top:14px}
+.extra label{display:block;font-weight:600;margin-bottom:6px}
+.hint{color:var(--soft);font-size:14px;margin-top:6px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.res-name{font-size:clamp(30px,7vw,46px);color:var(--man);margin:6px 0 12px}
+.share{margin-top:28px;padding-top:22px;border-top:1px dashed var(--line)}
+.share .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:13px;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;color:var(--soft);max-height:84px;overflow:auto}
+.ok{color:var(--man);font-weight:700;min-height:1.5em;margin-top:8px}
+.ans{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.ans li{border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.ans .q{color:var(--soft);font-size:14px}
+.ans .a{font-weight:700;font-size:17px}
+.ans li.gift{border:2px solid var(--man);background:color-mix(in srgb,var(--man) 10%,transparent)}
+.err{color:#d23b2e;font-weight:600;margin-top:10px}
+[hidden]{display:none!important}
+</style>
+<main class="wrap">
+  <section class="card" id="intro">
+    <h1>Какой ты новогодний персонаж?</h1>
+    <p class="lead">Восемь коротких вопросов про праздник, вкусы и настроение. В конце узнаешь, кто ты в эту новогоднюю ночь.</p>
+    <button class="btn" id="start">Начать тест</button>
+  </section>
+
+  <section class="card" id="quiz" hidden>
+    <div class="prog"><span id="pnum">1 из 8</span><div class="bar"><i id="pbar" style="width:0"></i></div></div>
+    <h2 id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="extra" id="extra" hidden>
+      <label for="extraIn" id="extraLbl"></label>
+      <input type="text" id="extraIn" maxlength="200" autocomplete="off">
+      <div class="hint" id="extraHint"></div>
+    </div>
+    <div class="nav">
+      <button class="btn ghost" id="back">Назад</button>
+      <button class="btn" id="next" hidden>Дальше</button>
+    </div>
+  </section>
+
+  <section class="card" id="result" hidden>
+    <p class="lead" style="margin:0">Твой новогодний персонаж</p>
+    <h1 class="res-name" id="rname"></h1>
+    <p id="rtext" style="font-size:17px;margin:0"></p>
+    <div class="share">
+      <strong>Отправь результат тому, кто прислал тебе тест</strong>
+      <p class="hint" style="margin-top:4px">Ему будет интересно, кто ты получилась</p>
+      <div class="row">
+        <a class="btn" id="tg" target="_blank" rel="noopener">Отправить в Telegram</a>
+        <a class="btn ghost" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn ghost" id="copy">Скопировать</button>
+      </div>
+      <div class="ok" id="copied"></div>
+      <div class="code" id="codebox"></div>
+    </div>
+    <div class="nav"><button class="btn ghost" id="again">Пройти ещё раз</button></div>
+  </section>
+
+  <section class="card" id="reveal" hidden>
+    <h1 style="font-size:clamp(24px,5vw,32px)">Её ответы</h1>
+    <p class="lead">Вставь сюда сообщение, которое она прислала (целиком или только код, начинающийся с NG-).</p>
+    <textarea id="codeIn" placeholder="Прошла тест! Я — … NG-…"></textarea>
+    <div class="nav" style="margin-top:12px"><button class="btn" id="decode">Показать ответы</button></div>
+    <div class="err" id="derr"></div>
+    <div id="dout"></div>
+  </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const T=[
+ {n:"Мандариновое солнце",d:"Ты — главный источник тепла и смеха в компании. С тобой праздник начинается сам собой, а мандарины кажутся слаще."},
+ {n:"Снежная королева",d:"Элегантная, загадочная и немного недосягаемая. Ты любишь красоту в деталях, и даже снежинки ложатся вокруг тебя аккуратнее."},
+ {n:"Уютный плед",d:"Ты про тепло, какао и любимые фильмы. Рядом с тобой хочется замедлиться и почувствовать, что всё будет хорошо."},
+ {n:"Бенгальский огонь",d:"Яркая, быстрая, с искрами в глазах. Тебе нужны впечатления, салюты и новые места — скучать ты не умеешь."}
+];
+// s: к какому персонажу ведёт вариант (-1 — не влияет)
+const Q=[
+ {q:"Как ты встречаешь утро 1 января?",o:[["Сплю до обеда",2],["Доедаю салаты и смеюсь над вчерашним",0],["Иду гулять по снегу",3],["Красиво завтракаю и делаю фото",1]]},
+ {q:"Главный вкус Нового года?",o:[["Мандарины",0],["Шампанское",1],["Горячий шоколад",2],["Глинтвейн у костра",3]]},
+ {q:"Какой фильм включаешь 31 декабря?",o:[["«Ирония судьбы»",2],["«Один дома»",0],["«Гарри Поттер»",1],["Никакой, я на улице с бенгальскими огнями",3]]},
+ {q:"Идеальная новогодняя ночь — это…",o:[["Шумная вечеринка с друзьями",0],["Вдвоём, дома, при свечах",2],["Красивый ресторан и платье",1],["Поездка куда-нибудь, где ещё не была",3]]},
+ {q:"Под ёлкой стоит коробка с бантом. Что бы тебе больше всего хотелось там найти?",gift:1,o:[["Украшение",1],["Духи или косметику",1],["Одежду или что-то уютное",2],["Гаджет или технику",3],["Сертификат на впечатление: спа, концерт, поездку",3],["Цветы и сладости",0],["Что-то для хобби",2],["Своё желание…",-1]]},
+ {q:"Какой цвет тебе сейчас ближе всего?",c:1,o:[["Белый",1,"#ffffff"],["Красный",0,"#d92f2f"],["Золотой",1,"#d9b04a"],["Нежно-розовый",2,"#f3b6c8"],["Чёрный",1,"#151515"],["Изумрудный",3,"#1b8a5a"],["Небесно-голубой",3,"#8fc8ef"],["Бежевый",2,"#d9c3a1"]]},
+ {q:"Что радует тебя больше?",o:[["Впечатления и эмоции",3],["Красивые вещи на память",1],["То, чем пользуешься каждый день",2],["Неожиданные сюрпризы",0]]},
+ {q:"Загадай желание на 2027 год",text:1}
+];
+let i=0,A=[];
+const show=id=>{for(const s of["intro","quiz","result","reveal"])$(s).hidden=s!==id;};
+
+function render(){
+ const q=Q[i],a=A[i];
+ $("pnum").textContent=(i+1)+" из "+Q.length;
+ $("pbar").style.width=(i/Q.length*100)+"%";
+ $("qtext").textContent=q.q;
+ const box=$("opts");box.innerHTML="";
+ $("extra").hidden=true;$("next").hidden=true;
+ if(q.text){
+  box.innerHTML='<textarea id="wish" maxlength="400" placeholder="Можно что угодно — даже самое смелое"></textarea>';
+  const w=$("wish");w.value=a||"";
+  $("next").hidden=false;$("next").textContent="Узнать результат";
+  return;
+ }
+ q.o.forEach((o,k)=>{
+  const b=document.createElement("button");b.className="opt";b.type="button";
+  if(q.c){const s=document.createElement("span");s.className="sw";s.style.background=o[2];b.append(s);}
+  b.append(o[0]);
+  const sel=q.gift?(a&&a[0]===k):a===k;
+  if(sel)b.classList.add("on");
+  b.onclick=()=>pick(k);
+  box.append(b);
+ });
+ if(q.gift&&a)gextra(a[0]);
+}
+function gextra(k){
+ const q=Q[i],own=k===q.o.length-1;
+ $("extra").hidden=false;
+ $("extraLbl").textContent=own?"Напиши своё желание":"А если чуть конкретнее? Что именно?";
+ $("extraHint").textContent=own?"":"Необязательно. Например: бренд, модель, цвет";
+ const inp=$("extraIn");inp.value=(A[i]&&A[i][1])||"";
+ inp.placeholder=own?"Например: новые наушники":"Например: серебряные серьги";
+ $("next").hidden=false;$("next").textContent="Дальше";
+ if(own)inp.focus();
+}
+function pick(k){
+ const q=Q[i];
+ if(q.gift){
+  A[i]=[k,(A[i]&&A[i][0]===k)?A[i][1]:""];
+  render();return;
+ }
+ A[i]=k;render();setTimeout(go,220);
+}
+function go(){
+ const q=Q[i];
+ if(q.gift){
+  const v=$("extraIn").value.trim();
+  if(A[i][0]===q.o.length-1&&!v){$("extraIn").focus();return;}
+  A[i][1]=v;
+ }
+ if(q.text)A[i]=$("wish").value.trim();
+ if(i<Q.length-1){i++;render();}else finish();
+}
+$("next").onclick=go;
+$("extraIn").addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+$("back").onclick=()=>{if(Q[i].text)A[i]=$("wish").value.trim();if(i>0){i--;render();}else show("intro");};
+$("start").onclick=()=>{i=0;show("quiz");render();};
+$("again").onclick=()=>{A=[];i=0;show("quiz");render();};
+
+const K="ny2027";
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));let s="";b.forEach((v,j)=>s+=String.fromCharCode(v^K.charCodeAt(j%K.length)));return"NG-"+btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function dec(str){const m=String(str).match(/NG-([A-Za-z0-9_-]+)/);if(!m)throw 0;let b=m[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const bin=atob(b);const u=Uint8Array.from(bin,(c,j)=>c.charCodeAt(0)^K.charCodeAt(j%K.length));return JSON.parse(new TextDecoder().decode(u));}
+
+let msg="";
+function finish(){
+ const sc=[0,0,0,0];
+ Q.forEach((q,k)=>{if(q.text)return;const ix=q.gift?A[k][0]:A[k];const s=q.o[ix][1];if(s>=0)sc[s]++;});
+ const t=sc.indexOf(Math.max(...sc));
+ $("pbar").style.width="100%";
+ $("rname").textContent=T[t].n;$("rtext").textContent=T[t].d;
+ const code=enc({t,a:A});
+ msg="Прошла новогодний тест! Я — "+T[t].n+" ✨\n"+code;
+ $("tg").href="https://t.me/share/url?url="+encodeURIComponent(code)+"&text="+encodeURIComponent("Прошла новогодний тест! Я — "+T[t].n+" ✨");
+ $("wa").href="https://wa.me/?text="+encodeURIComponent(msg);
+ $("codebox").textContent=code;$("copied").textContent="";
+ show("result");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(msg);$("copied").textContent="Скопировано — отправь в любой мессенджер";}catch(e){$("copied").textContent="Не получилось скопировать — выдели код ниже и скопируй вручную";}};
+
+$("decode").onclick=()=>{
+ $("derr").textContent="";const out=$("dout");out.innerHTML="";
+ let d;try{d=dec($("codeIn").value);}catch(e){$("derr").textContent="Не нашёл код. Проверь, что вставлено сообщение целиком, с NG- в начале кода.";return;}
+ const h=document.createElement("p");h.className="lead";h.style.margin="18px 0 0";
+ h.textContent="Персонаж: "+((T[d.t]||{}).n||"—");out.append(h);
+ const ul=document.createElement("ul");ul.className="ans";
+ const order=[4,...Q.map((_,k)=>k).filter(k=>k!==4)];
+ order.forEach(k=>{
+  const q=Q[k],a=(d.a||[])[k];let txt;
+  if(q.text)txt=a||"(не написала)";
+  else if(q.gift){const o=q.o[a&&a[0]];txt=(o?o[0].replace("…",""):"—")+(a&&a[1]?" — «"+a[1]+"»":"");}
+  else txt=(q.o[a]||["—"])[0];
+  const li=document.createElement("li");if(q.gift)li.className="gift";
+  const qq=document.createElement("div");qq.className="q";qq.textContent=(q.gift?"Подарок · ":"")+q.q;
+  const aa=document.createElement("div");aa.className="a";aa.textContent=txt;
+  li.append(qq,aa);ul.append(li);
+ });
+ out.append(ul);
+};
+
+function route(){if(location.hash==="#otvety")show("reveal");else if(!$("reveal").hidden)show("intro");}
+addEventListener("hashchange",route);route();
+
+const sc=$("scene");
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ for(let k=0;k<40;k++){const f=document.createElement("span");f.className="flake";const z=2+Math.random()*5;
+  f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*12}s;opacity:${.4+Math.random()*.5}`;sc.append(f);}
+}
+}
+</script>
+</body>
+</html>
